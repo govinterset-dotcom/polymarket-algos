@@ -23,6 +23,7 @@ Curated signals with **path** notes and **paper** cuts where we have them. See *
 - **[mojo](best-live-algos/mojo/)** — BTC 5m **leader at 25% of the window, ask ≥ 0.95** (`leader_25_095_100` only). Path: n≈208, WR≈99%, all weeks green, ~6 trades/day; paper 23–26 Nov: 39/39 wins. Small edge after fees — high-WR “crumbs”, not high ROI.
 - **[path_z](best-live-algos/path_z/)** — BTC 5m/15m **role + Binance residual-z**. Live core: `15m_U_fav_20/25/40` + `5m_L_vs_35/40`. Path: U_fav block ~+$243 (n≈1.3k, low WR); L_vs_35/40 ~+$135 (WR≈84%). Paper (~21h, wider set) net negative until L_vs_25/30 and multi-stack are disabled; U_fav alone stayed green.
 - **[sniper](best-live-algos/sniper/)** — heatmap **time×price pockets** (12×5m + 7×15m) with path claim ROI ≥ +4% and 3/3 folds > 0. Paper full stack: WR ~33%, **net negative** (late longshot underdogs failed). Whitelist before live; not a blind 19-rule run.
+- **[streak-ladder](best-live-algos/streak-ladder/)** — **for risk-takers**: underdog **win-after-win** pockets on the time×price grid; after-win **arm** → ladder levels 2…L ($5/level); **cycle_net = pocket − initial**. Path paper: best pocket ~+$2–2.4k @ L≈7; aggressive stack / long tails can print **large $** on historical dumps — **recompute yourself**; variance is the product, not a calm drip.
 
 ---
 
@@ -30,7 +31,7 @@ Curated signals with **path** notes and **paper** cuts where we have them. See *
 
 ```
 polymarket-algos/
-  best-live-algos/     # curated live-oriented signals (mojo, path_z, sniper, …)
+  best-live-algos/     # curated live-oriented signals (mojo, path_z, sniper, streak-ladder, …)
   algorithms/          # strategy code + env examples (research set)
   datasets/            # historical data + schema docs (updated over time)
   <legacy folders>/    # older one-folder-per-bot layout still present at repo root
@@ -68,10 +69,11 @@ Offline replays on archives under **[datasets/](datasets/)** (order-book paths �
 | **path_z U_fav core** | path ∩ seconds | ~1.3k | ~26% | positive $ sum | Payoff-driven underdog + fav z |
 | **path_z L_vs 35/40** | path ∩ seconds | ~1.5k | ~84% | small + | Thin leader + vs residual |
 | **sniper heatmap tops** | path claim ROI≥4% 3 folds | 19 pockets | — | claim + | Paper full stack red (longshots) |
+| **streak-ladder** (after-win underdog ladder) | BTC underdog time×price grids | pocket-dependent | series / PWW-driven | **large $ path sums possible** (e.g. ~+$2–2.4k on `5m_25_048` @ L≈7; multi-signal / long-tail runs much higher) | **Mental experiment** — recompute; max cycle loss = init; boost is tail |
 
 **crossreb detail:** on the full BTC 15m path archive, **rebound-only** stayed near flat-to-slightly-positive after fees (~+1.4% ROI, ~20 trades/day). Default **cross** alone is negative (~−4%) at high n — the older docstring “+2.5%” does **not** reproduce on this dump. Prefer `ENABLE_CROSS=false` + rebound defaults for paper follow-ups, then re-check folds.
 
-**Takeaway:** the **clearest paper plus** was **ineff lead** on path+spot. Unfiltered path-only rules on full BTC 5m/15m paths were typically **−3% to −7% ROI after fees** at high n. **mojo** is high-WR crumbs; **path_z** mixes low-WR payoff pockets with thin high-WR leader-vs; **sniper** needs a whitelist after paper longshot failure.
+**Takeaway:** the **clearest paper plus** was **ineff lead** on path+spot. Unfiltered path-only rules on full BTC 5m/15m paths were typically **−3% to −7% ROI after fees** at high n. **mojo** is high-WR crumbs; **path_z** mixes low-WR payoff pockets with thin high-WR leader-vs; **sniper** needs a whitelist after paper longshot failure; **streak-ladder** is a **boost-oriented** path experiment for long underdog runs — verify on your slice.
 
 ### Other 5m / 15m bots (potential + path checks)
 
@@ -137,6 +139,7 @@ Or the curated live shortlist:
 cd best-live-algos/mojo && python mojo.py
 cd best-live-algos/path_z && python path_z.py
 cd best-live-algos/sniper && python sniper.py   # after uploading .py
+cd best-live-algos/streak-ladder   # ladder_lib + env.example; wire or drop full bot
 ```
 
 Datasets: **[datasets/README.md](datasets/README.md)**.
