@@ -41,4 +41,20 @@ Narrow before live; do not run all 19 blind. Details: **[sniper/](sniper/)**.
 
 ---
 
+## streak-ladder — underdog win-run ladder (**for risk-takers**)
+
+**Mental experiment / path paper only — recompute yourself.** Not a calm high-WR bot.
+
+Time×price underdog pockets ranked by **win-after-win** (PWW−WR tops + PWW>50% tops). After observe-win → **arm** → ladder levels **2…L** @ $5/level; **cycle_net = pocket − initial**; goal is to **survive and bank a long series** (hist. max runs ~**8 / 12 / 16** on best mid-ask bins).
+
+| Path slice (fees in, order of magnitude) | |
+|------------------------------------------|--|
+| `5m_25_048` L≈7 | ~**+$2–2.4k** cycle sum |
+| `5m_10_048` L=7→10 | ~**+$2k → +$11k** (tail-heavy) |
+| Full research stack | **tens of k $** on paths that contain the long runs — **not** a steady drip |
+
+First-bet death ~**40%** on best pocket vs ~**70%** on cheap underdogs. Details: **[streak-ladder/](streak-ladder/)**.
+
+---
+
 > Path and paper are **not** live guarantees. Prefer the narrowest core that still reprints on a fresh path slice.
