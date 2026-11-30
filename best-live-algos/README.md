@@ -62,22 +62,4 @@ Details: **[streak-ladder/](streak-ladder/)**.
 
 ---
 
-## leader-path — leader + Binance path ladder (**boost / risk-takers**)
-
-**Path paper / mental experiment + real-orderbook paper.** Ladder **capital stack** on a **leader path** filter (BTC move in bp toward the Polymarket leader at 20%→40% of the 5m window).
-
-| Path (BASE fixed stake) | Ladder (unit $5, L→hist max, order of magnitude) |
-|-------------------------|--------------------------------------------------|
-| n≈418, WR≈**91%**, ask≈0.84, ROI≈**+6%** after fees; 1stL%≈9–15%; ~12/day | no-cap path nets **~$16–26k**, maxDD **~$2–2.5k**; with stake_cap $500 ~**+$8–9k** / DD ~$1.2k |
-
-**Real-orderbook paper run (live asks/depth/fees):**
-- 31 trades · WR **96.8%** (30W/1L) · volume 34 880 USDC · **Net +2 754 USDC · ROI +7.9%**
-- Almost all variants **100% WR**; main profit from `20_40_w` (+2 474) and `25_45` (+1 051)
-- One large loss on `20_40_w2` is the only real drawdown
-- **Extremely clean on real books** — edge holds.
-
-Details: **[leader-path/](leader-path/)**.
-
----
-
-> Path and paper are **not** live guarantees. Prefer the narrowest core that still reprints on a fresh path slice. Real-orderbook runs above already show the two ladder families print hard against live Polymarket books.
+> Path and paper are **not** live guarantees. Prefer the narrowest core that still reprints on a fresh path slice. Real-orderbook runs above already show streak-ladder prints hard against live Polymarket books.
