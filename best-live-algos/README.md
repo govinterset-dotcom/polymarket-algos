@@ -57,4 +57,17 @@ First-bet death ~**40%** on best pocket vs ~**70%** on cheap underdogs. Details:
 
 ---
 
+## leader-ladder — BTC **leader** move-pair + same ladder (**for risk-takers**)
+
+**Path paper only — recompute yourself.** Two-point BTC move (t1→t2) in the leader direction, enter leader ask 0.50–0.95. Base + 5 neighbours. Hist max consecutive wins **19…54** → `LADDER_MAX` set to those lengths (`LADDER_MAX_CAP=60`).
+
+| Path (BASE, fees in) | |
+|----------------------|--|
+| Fixed-stake style | WR≈91% @ ask≈0.84, ROI≈+6% (weakens 2nd half) |
+| Ladder L=8–10 | ~**+$1.0–1.1k** net, first-bet L% ~**9–15%**, maxDD much smaller than underdog ladder |
+
+No after-win wait (edge is on the raw sequence). Needs Binance seconds. Details: **[leader-ladder/](leader-ladder/)**.
+
+---
+
 > Path and paper are **not** live guarantees. Prefer the narrowest core that still reprints on a fresh path slice.
