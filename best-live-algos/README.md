@@ -57,4 +57,16 @@ First-bet death ~**40%** on best pocket vs ~**70%** on cheap underdogs. Details:
 
 ---
 
+## leader-path — leader + Binance path ladder (**boost / risk-takers**)
+
+**Path paper / mental experiment — recompute yourself.** Ladder **capital stack** on a **leader path** filter (BTC move in bp toward the Polymarket leader at 20%→40% of the 5m window), not underdog pockets.
+
+| Path (BASE fixed stake) | Ladder (unit $5, L→hist max, order of magnitude) |
+|-------------------------|--------------------------------------------------|
+| n≈418, WR≈**91%**, ask≈0.84, ROI≈**+6%** after fees; 1stL%≈9–15%; ~12/day | no-cap path nets **~$16–26k**, maxDD **~$2–2.5k**; with stake_cap $500 ~**+$8–9k** / DD ~$1.2k |
+
+BASE + 5 neighbours (t/bp shifts). Default **arm immediate**. Details: **[leader-path/](leader-path/)**.
+
+---
+
 > Path and paper are **not** live guarantees. Prefer the narrowest core that still reprints on a fresh path slice.
