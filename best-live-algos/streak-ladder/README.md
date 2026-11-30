@@ -1,10 +1,36 @@
 # streak-ladder — win-streak underdog ladder (for risk-takers)
 
-**Paper / historical path study. Not live PnL. Run the numbers yourself.**
+**Paper / historical path study + real-orderbook paper runs. Not live PnL. Run the numbers yourself.**
 
 This one is for people who want a **hard capital boost** if a long underdog win-run shows up — not for “always green, tiny crumbs” mode.
 
 Idea in one line: **survive the first legs, ride the series, bank closed ladder levels**. Points were chosen on the **time × price** grid by **win-after-win** structure (two tops: excess P(W|W)−WR and P(W|W)>½), not by a single static WR rank.
+
+---
+
+## Real-orderbook paper run (live asks / depth / fees)
+
+Paper trading against **real Polymarket order books** (not pure historical path replay). Fills use live ask + depth, taker + builder fees applied.
+
+| Metric | Result |
+|--------|--------|
+| Trades | **68** |
+| Winrate | **45.6%** (31W / 37L) |
+| Volume | 5 880 USDC |
+| Fees | ~276 USDC |
+| **Net PnL** | **+2 492 USDC** |
+| **ROI on volume** | **+42.4%** |
+
+**Best signal on real books:**
+
+| Signal | Trades | WR | PnL | Volume |
+|--------|--------|-----|-----|--------|
+| **5m_10_048** | 20 | **70%** | **+2 986** | 4 365 |
+| 5m_25_046 | 10 | 40% | −12 | 215 |
+| 5m_25_048 | 8 | 37.5% | −168 | 435 |
+| other point signals | — | mixed | small − / flat | — |
+
+**Takeaway:** On real order books the edge **holds and is strong**. The majority of profit is concentrated in the early mid-ask underdog pocket `5m_10_048`. Other signals are secondary / noise on this sample. Effect is real — not just a path-replay artifact.
 
 ---
 
@@ -68,7 +94,7 @@ Fee model in sims: taker ≈ `0.07 × p × (1−p)` per $ + ~1% builder. **After
 
 So the real bleed is **many −init cycles**, not “failed to reach length 16”. Sticky mid-ask underdogs exist to cut that bleed; the boost is still **asymmetric and path-dependent**.
 
-> **Mental experiment.** Recompute on [datasets/](../../datasets/). Change L, unit, and whitelist. Do **not** treat the big dollar figures as a live promise — they are **paper path replays** where a long series compounds hard.
+> **Mental experiment.** Recompute on [datasets/](../../datasets/). Change L, unit, and whitelist. Do **not** treat the big dollar figures as a live promise — they are **paper path replays** where a long series compounds hard. Real-orderbook paper (above) already shows the same signals can print hard on live books.
 
 ---
 

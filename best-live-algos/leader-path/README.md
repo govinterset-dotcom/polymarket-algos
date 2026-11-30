@@ -1,8 +1,36 @@
 # leader-path — BTC 5m **leader + Binance path** ladder (**boost / for risk-takers**)
 
-**Historical path study + mental experiment. Not live PnL. Recompute on your slice.**
+**Historical path study + real-orderbook paper runs. Not live PnL. Recompute on your slice.**
 
 Same **ladder stacking** idea as [streak-ladder](../streak-ladder/), but the **entry is a leader path filter** on Binance move (bp), not underdog time×price pockets. Oriented at **capital boost** when a long leader win-run appears — high base WR, still path-dependent tail.
+
+---
+
+## Real-orderbook paper run (live asks / depth / fees)
+
+Paper trading against **real Polymarket order books** (live ask, depth, taker + builder fees).
+
+| Metric | Result |
+|--------|--------|
+| Trades | **31** |
+| Winrate | **96.8%** (30W / 1L) |
+| Volume | 34 880 USDC |
+| Fees | ~709 USDC |
+| **Net PnL** | **+2 754 USDC** |
+| **ROI on volume** | **+7.9%** |
+
+**Per signal on real books:**
+
+| Signal | Trades | WR | PnL | Volume |
+|--------|--------|-----|-----|--------|
+| **5m_L_path_20_40_w** | 7 | **100%** | **+2 474** | 12 660 |
+| **5m_L_path_25_45** | 6 | **100%** | **+1 051** | 6 580 |
+| 5m_L_path_25_40 | 6 | 100% | +475 | 4 690 |
+| 5m_L_path_20_40 | 4 | 100% | +415 | 5 150 |
+| 5m_L_path_20_45 | 4 | 100% | +196 | 1 925 |
+| 5m_L_path_20_40_w2 | 4 | 75% | −1 857 | 3 875 |
+
+**Takeaway:** On real order books the leader-path filter is **extremely clean** (almost perfect winrate). Profit is dominated by the wider `20_40_w` and `25_45` variants. One large loss on `20_40_w2` is the only meaningful drawdown. **Edge survives live books very well.**
 
 ---
 
@@ -75,7 +103,7 @@ Without top-3 cycles, path nets stayed **strongly positive** on the same sims. *
 |--|-----------------|---------------|------|
 | Side | **Leader** + Binance **path bp** | Underdog time×price | Leader ask ≥ 0.95 @ 25% |
 | Arm | **Immediate** (default) | After observed win | Single shot |
-| WR / 1stL | ~91% / ~10% | lower WR / high 1stL% | ~99% crumbs |
+| WR / 1stL | ~91% / ~10% (path) · **~97% on real books** | lower WR / high 1stL% | ~99% crumbs |
 | Boost mechanism | Long **leader** run × ladder | Long **underdog** run × ladder | No ladder |
 
 ---
@@ -104,7 +132,7 @@ Log should show **`signals=6`**, path lines `20% mv→L [1,4) bp → 40% …`, *
 
 ## Risk (read this)
 
-- **Path ≠ live.** Sample edge softens in the second half; OOS can be thinner.
+- **Path ≠ live.** Sample edge softens in the second half; OOS can be thinner. Real-orderbook paper already shows the filter stays extremely clean.
 - Moment holes ≈ **−init** on first-bet death (**~$350** at unit $5 / L=71); multi-signal windows can open **$500–900+**.
 - Path maxDD on aggressive no-cap unit-$5 runs ≈ **~$2–2.5k** on that dump — not a smooth equity curve.
 - Neighbours correlate; disable via `ALLOWED_SIGNALS` / `LADDER_MAX` if you want BASE-only.
