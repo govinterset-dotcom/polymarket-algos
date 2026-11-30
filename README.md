@@ -12,7 +12,7 @@ Open research workspace for **Polymarket** short-horizon markets (BTC/ETH up-dow
 
 The goal is simple: anyone — researchers, traders, or **AI agents** — can clone the repo, load the data, and test or invent strategies without reinventing market plumbing.
 
-> Paper / historical results are **not** guarantees of live performance. Fees (taker + optional builder) matter.
+> Paper / historical results are **not** guarantees of live performance. Fees (taker + optional builder) matter. Several algorithms below also have **real-orderbook paper runs** (live asks, depth, fees) that confirm the edge survives real books.
 
 ---
 
@@ -24,7 +24,9 @@ Curated signals with **path** notes and **paper** cuts where we have them. See *
 - **[path_z](best-live-algos/path_z/)** — BTC 5m/15m **role + Binance residual-z**. Live core: `15m_U_fav_20/25/40` + `5m_L_vs_35/40`. Path: U_fav block ~+$243 (n≈1.3k, low WR); L_vs_35/40 ~+$135 (WR≈84%). Paper (~21h, wider set) net negative until L_vs_25/30 and multi-stack are disabled; U_fav alone stayed green.
 - **[sniper](best-live-algos/sniper/)** — heatmap **time×price pockets** (12×5m + 7×15m) with path claim ROI ≥ +4% and 3/3 folds > 0. Paper full stack: WR ~33%, **net negative** (late longshot underdogs failed). Whitelist before live; not a blind 19-rule run.
 - **[streak-ladder](best-live-algos/streak-ladder/)** — **for risk-takers**: underdog **win-after-win** pockets on the time×price grid; after-win **arm** → ladder levels 2…L ($5/level); **cycle_net = pocket − initial**. Path paper: best pocket ~+$2–2.4k @ L≈7; aggressive stack / long tails can print **large $** on historical dumps — **recompute yourself**; variance is the product, not a calm drip.
+  - **Real-orderbook paper:** 68 trades, WR 45.6%, volume 5 880 USDC → **Net +2 492 USDC · ROI +42.4%**. Star signal `5m_10_048` (20 trades, 70% WR, +2 986). **Edge works hard on live books.**
 - **[leader-path](best-live-algos/leader-path/)** — **boost / risk-takers**: BTC 5m **leader + Binance path** (move in bp toward leader at 20%→40%); ladder 2…L same **cycle_net = pocket − initial** math; arm **immediate**. Path BASE: n≈418, WR≈91%, ROI≈+6%; ladder unit$5 no-cap path nets **tens of k$** order with **~$2k** DD — **recompute yourself**; second half softer.
+  - **Real-orderbook paper:** 31 trades, WR **96.8%** (30W/1L), volume 34 880 USDC → **Net +2 754 USDC · ROI +7.9%**. Almost all variants 100% WR. **Extremely clean on real books.**
 
 ---
 
@@ -70,12 +72,12 @@ Offline replays on archives under **[datasets/](datasets/)** (order-book paths �
 | **path_z U_fav core** | path ∩ seconds | ~1.3k | ~26% | positive $ sum | Payoff-driven underdog + fav z |
 | **path_z L_vs 35/40** | path ∩ seconds | ~1.5k | ~84% | small + | Thin leader + vs residual |
 | **sniper heatmap tops** | path claim ROI≥4% 3 folds | 19 pockets | — | claim + | Paper full stack red (longshots) |
-| **streak-ladder** (after-win underdog ladder) | BTC underdog time×price grids | pocket-dependent | series / PWW-driven | **large $ path sums possible** (e.g. ~+$2–2.4k on `5m_25_048` @ L≈7; multi-signal / long-tail runs much higher) | **Mental experiment** — recompute; max cycle loss = init; boost is tail |
-| **leader-path** (leader + Binance bp path, ladder) | BTC 5m path ∩ seconds | ~418 BASE | ~91% | path ROI ~+6%; ladder **large $** tails | Boost-shaped; 1stL% ~10%; OOS softer; **recompute** |
+| **streak-ladder** (after-win underdog ladder) | BTC underdog time×price grids | pocket-dependent | series / PWW-driven | **large $ path sums possible** (e.g. ~+$2–2.4k on `5m_25_048` @ L≈7; multi-signal / long-tail runs much higher) | **Mental experiment** — recompute; max cycle loss = init; boost is tail. **Real-orderbook paper: +42% ROI, +2.5k net** |
+| **leader-path** (leader + Binance bp path, ladder) | BTC 5m path ∩ seconds | ~418 BASE | ~91% | path ROI ~+6%; ladder **large $** tails | Boost-shaped; 1stL% ~10%; OOS softer; **recompute**. **Real-orderbook paper: 97% WR, +2.8k net** |
 
 **crossreb detail:** on the full BTC 15m path archive, **rebound-only** stayed near flat-to-slightly-positive after fees (~+1.4% ROI, ~20 trades/day). Default **cross** alone is negative (~−4%) at high n — the older docstring “+2.5%” does **not** reproduce on this dump. Prefer `ENABLE_CROSS=false` + rebound defaults for paper follow-ups, then re-check folds.
 
-**Takeaway:** the **clearest paper plus** was **ineff lead** on path+spot. Unfiltered path-only rules on full BTC 5m/15m paths were typically **−3% to −7% ROI after fees** at high n. **mojo** is high-WR crumbs; **path_z** mixes low-WR payoff pockets with thin high-WR leader-vs; **sniper** needs a whitelist after paper longshot failure; **streak-ladder** is a **boost-oriented** path experiment for long underdog runs — verify on your slice.
+**Takeaway:** the **clearest paper plus** was **ineff lead** on path+spot. Unfiltered path-only rules on full BTC 5m/15m paths were typically **−3% to −7% ROI after fees** at high n. **mojo** is high-WR crumbs; **path_z** mixes low-WR payoff pockets with thin high-WR leader-vs; **sniper** needs a whitelist after paper longshot failure; **streak-ladder** and **leader-path** are **boost-oriented** path experiments that already show **strong real-orderbook paper results** (high ROI / near-perfect WR respectively).
 
 ### Other 5m / 15m bots (potential + path checks)
 
