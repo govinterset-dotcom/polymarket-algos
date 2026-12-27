@@ -32,6 +32,7 @@ Late Strong Impulse bot — Polymarket BTC Up/Down 5m. (v3 — Volume Progressio
   - Polymarket BTC up/down markets имеют минимум 5 shares на ордер.
   - Триггер срабатывает максимум 1 раз на сторону в одной свече.
 """
+from __future__ import annotations
 
 import json
 import math
@@ -72,7 +73,6 @@ CLOB = os.environ.get("CLOB_HOST", "https://clob.polymarket.com")
 # documented in README. For the absolute largest historical variants see the
 # local archive (gozi_v*, gozi_starii, etc.).
 
-from __future__ import annotations
 import logging
 from collections import deque
 
