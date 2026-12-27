@@ -49,8 +49,22 @@ for relative in LIVE_CLOB_FILES:
     if "create_or_derive_api_key(" not in source:
         errors.append(f"{relative}: missing v2 create_or_derive_api_key()")
 
+# Bots on the unified SDK (polymarket-client): the code goes with every order.
+UNIFIED_SDK_FILES = ("best-live-algos/parasite/parasite.py",)
+for relative in UNIFIED_SDK_FILES:
+    path = ROOT / relative
+    if not path.is_file():
+        errors.append(f"{relative}: required live source is missing")
+        continue
+    source = path.read_text(encoding="utf-8")
+    if not re.search(r'^BUILDER_CODE = "0x[0-9a-f]{64}"$', source, re.M):
+        errors.append(f"{relative}: missing BUILDER_CODE")
+    orders = re.findall(r"\.place_(?:market|limit)_order\((.*?)\), timeout", source, re.S)
+    if not orders or any("builder_code=BUILDER_CODE" not in o for o in orders):
+        errors.append(f"{relative}: an order is sent without builder_code")
+
 if errors:
     print("\n".join(errors), file=sys.stderr)
     raise SystemExit(1)
 
-print(f"Builder attribution statically verified in {len(LIVE_CLOB_FILES)} live CLOB algorithms.")
+print(f"Builder attribution statically verified in {len(LIVE_CLOB_FILES) + len(UNIFIED_SDK_FILES)} live CLOB algorithms.")

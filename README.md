@@ -25,6 +25,7 @@ Curated signals with **path** notes and **paper** cuts where we have them. See *
 - **[sniper](best-live-algos/sniper/)** — heatmap **time×price pockets** (12×5m + 7×15m) with path claim ROI ≥ +4% and 3/3 folds > 0. Paper full stack: WR ~33%, **net negative** (late longshot underdogs failed). Whitelist before live; not a blind 19-rule run.
 - **[streak-ladder](best-live-algos/streak-ladder/)** — **for risk-takers**: underdog **win-after-win** pockets on the time×price grid; after-win **arm** → ladder levels 2…L ($5/level); **cycle_net = pocket − initial**. Path paper: best pocket ~+$2–2.4k @ L≈7; aggressive stack / long tails can print **large $** on historical dumps — **recompute yourself**; variance is the product, not a calm drip.
   - **Real-orderbook paper:** 68 trades, WR 45.6%, volume 5 880 USDC → **Net +2 492 USDC · ROI +42.4%**. Star signal `5m_10_048` (20 trades, 70% WR, +2 986). **Edge works hard on live books.**
+- **[parasite](best-live-algos/parasite/)** — **experimental** conveyor that finds, paper-tests and copies traders. Replay 90 days, fees in: $1000 → $1171, drawdown 17%, but $926 without the best three traders. **Profit not proven**, paper only for now.
 
 ---
 

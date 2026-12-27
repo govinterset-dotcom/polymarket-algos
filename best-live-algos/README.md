@@ -62,4 +62,16 @@ Details: **[streak-ladder/](streak-ladder/)**.
 
 ---
 
+## parasite — conveyor that copies traders (**experimental**)
+
+Finds wallets in the trade stream, tests them on paper at our order book price, puts money only behind those that hold up, and drops them when they fade.
+
+| Replay, 90 days, fees in, real prices only | Paper |
+|--------------------------------------------|-------|
+| $1000 → **$1171**, drawdown 17%, ~10 bets/day; without the best three traders **$926** | just started |
+
+A profit is **not proven**: the 90% interval per bet includes zero. Paper only for now. Details: **[parasite/](parasite/)**.
+
+---
+
 > Path and paper are **not** live guarantees. Prefer the narrowest core that still reprints on a fresh path slice. Real-orderbook runs above already show streak-ladder prints hard against live Polymarket books.
