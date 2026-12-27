@@ -10,6 +10,10 @@ Single pocket with the most stable **WR − ask** edge on BTC 5m path archives:
 | 4 time folds | all **> 0** |
 | Bootstrap 90% CI on edge | roughly **[+3.5, +11]pp** |
 
+Re-checked on 2026-12-27 after the winner correction in the archive (13 Oct – 19 Nov 2026): n = 501, WR 49.7%, mean ask 0.420, edge **+7.7pp** (90% interval +3.9 … +11.4), ROI per flat bet after exchange and builder fees **+12.8%**, all four time folds positive.
+
+**Fresh slice that the rule was not picked on** (BTC 5m, 6–8 July 2026, before the TWAP switch): n = 70, WR 38.6%, edge **−3.7pp** (−13.6 … +6.2), ROI −13.8%. The sample is small and the market rules were different, but it does not confirm the pocket.
+
 Neighbour ask `0.45–0.50` at the same frac is **flat/negative** — the pocket is local.
 
 Optional strengthener (not required in default env): **sticky quotes** 0→50% (low path_range / path_std) raised edge further in-sample; choppy paths weakened it.
@@ -19,8 +23,8 @@ Optional strengthener (not required in default env): **sticky quotes** 0→50% (
 ## Signal
 
 1. BTC **5m** only.
-2. At **frac ≥ 0.50** (first touch), take the **underdog** side.
-3. Underdog **ask ∈ [PRICE_LO, PRICE_HI)** (default **0.40–0.45**).
+2. At exactly **50% of the window** (one snapshot at second 150), take the **underdog** side.
+3. Underdog **ask ∈ [0.40, 0.45)**, fixed in `SIGNALS` in the code.
 4. **One signal per window**.
 5. **Immediate arm** (`LADDER_WAIT_WIN=false`) — the measured edge is on the mid-window entry itself, not after-win filtering.
 
@@ -33,6 +37,7 @@ Same capital math as [streak-ladder](../streak-ladder/):
 - Levels **2…L**, unit **$LADDER_UNIT** (default 5).
 - Cycle **initial = unit × (L−1)** — only cash at risk from pocket for the cycle.
 - Win: `bank → bank/ask`; at k-th consecutive win, level k closes into **pocket**.
+- `LADDER_STAKE_CAP`: when the next stake would exceed it, the cycle is closed and a new one starts.
 - Loss: open burns; **cycle_net = pocket − initial**.
 - Default **L=5** → initial **$20** at unit $5; keeps series length modest vs unbounded martingale.
 

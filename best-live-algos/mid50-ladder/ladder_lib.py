@@ -111,6 +111,29 @@ class LadderState:
             self.armed = False
         return info
 
+    def cash_out(self) -> dict:
+        """Close cycle: bank remaining open levels into pocket without a bet; reset."""
+        if not self.armed or self.cycle is None:
+            self.armed = False
+            self.banks = None
+            self.streak = 0
+            self.cycle = None
+            return dict(event="cash_out_idle", stake=0.0, cycle_net=0.0, pocket=0.0, initial=0.0, streak=0)
+        if self.banks:
+            for k, b in list(self.banks.items()):
+                self.cycle.pocket += float(b)
+                self.cycle.closed_levels.append(k)
+            self.banks = None
+        net = self.cycle.pocket - self.cycle.initial
+        info = dict(event="cash_out", stake=0.0, pocket=round(self.cycle.pocket, 4),
+                    initial=self.cycle.initial, cycle_net=round(net, 4),
+                    closed=list(self.cycle.closed_levels), streak=self.streak)
+        self.banks = None
+        self.streak = 0
+        self.cycle = None
+        self.armed = False
+        return info
+
 
 class LadderBook:
     def __init__(self, path: str, unit: float, levels: Dict[str, int]):
@@ -194,6 +217,14 @@ class LadderBook:
 
     def resolve(self, signal: str, won: bool, ask: float) -> dict:
         info = self.ladders[signal].on_resolved(won, ask)
+        self.save()
+        return info
+
+    def cash_out(self, signal: str) -> dict:
+        L = self.ladders.get(signal)
+        if not L:
+            return dict(event="cash_out_missing", cycle_net=0.0)
+        info = L.cash_out()
         self.save()
         return info
 
