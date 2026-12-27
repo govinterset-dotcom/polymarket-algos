@@ -30,6 +30,22 @@ Of which **BTC 5m ≈ 7 000**, **BTC 15m ≈ 3 200** (plus ETH/SOL/XRP in so
 Deduplicate by hash before publishing. Prefer `rozi15s_path-3.jsonl` as the longest 15m path set when available.
 
 **Upload note:** binaries are too large for casual API commits; use `git lfs` or a GitHub **Release** named e.g. `datasets-2026-11` and keep this manifest in sync.
+
+### `paths/path.zip` after the winner correction (2026-12-27)
+
+These hashes replace the ones above for the same file names. See [README.md](README.md) for what changed.
+
+| size (bytes) | sha256-16 | file |
+|-------------:|-----------|------|
+| 7092687 | 45e5694adfab1127 | path.zip |
+| 18735587 | 0d4df2b78e42d34a | rozi_path.jsonl |
+| 17223906 | 8611e45677d4477c | rozi5_path.jsonl |
+| 3961982 | 7a347da67609da33 | rozi5s_path.jsonl *(unchanged)* |
+| 8421102 | 22d00e59719ab904 | rozi15_path.jsonl |
+| 21946613 | 36d72457271042e2 | rozi15s_path.jsonl *(unchanged)* |
+| 11105670 | 18c0639039419ef5 | comeback_path.jsonl |
+| 4338732 | a26d19fe8eda9947 | comeback_path (1).jsonl |
+
 ### Additional July 2026 pre-TWAP archive
 
 The following four ZIP archives were added under `datasets/paths/`. Market counts and descriptive statistics are documented in [`datasets/README.md`](README.md) and [`datasets/paths/SOURCE.md`](paths/SOURCE.md).

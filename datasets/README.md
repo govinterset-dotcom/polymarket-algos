@@ -26,6 +26,20 @@ Main bulk download: [`paths/path.zip`](paths/path.zip).
 | `bid` | float[] | per-second **Up** best bid (index ≈ second of window) |
 | `ask` | float[] | per-second **Up** best ask |
 | `source` | string | optional resolve source (`book` / `gamma`) |
+| `winner_old`, `source_old` | string / null | only on rows relabelled on 2026-12-27: the values before the correction |
+
+**Winner correction (2026-12-27).** Some rows of `path.zip` had `winner` taken from the Binance open/close (`source = "binance"`) instead of the Polymarket resolution. All 13,695 rows were checked against the Gamma API (12,614 unique windows, every one resolved):
+
+| File | Wrong winner fixed | Empty winner filled |
+|------|---:|---:|
+| `rozi5_path.jsonl` | 209 | 24 |
+| `rozi_path.jsonl` | 39 | 22 |
+| `rozi15_path.jsonl` | 17 | 1 |
+| `comeback_path.jsonl` | 0 | 18 |
+| `comeback_path (1).jsonl` | 0 | 5 |
+| `rozi5s_path.jsonl`, `rozi15s_path.jsonl` | 0 | 0 |
+
+Another 1,514 Binance-sourced winners were right; only their `source` changed to `gamma`. Quotes, `open` and `close` are untouched. Backtests run on the earlier archive should be repeated. The July archives (2,567 markets) were checked too and had no errors.
 
 **Down side quotes (synthetic):**
 
