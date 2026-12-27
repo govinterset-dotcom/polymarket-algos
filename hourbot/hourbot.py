@@ -1539,24 +1539,14 @@ class Broker:
                 f"(PM_DRY_FILL_PROB={CFG.DRY_FILL_PROB})")
             return
         from py_clob_client_v2 import BuilderConfig, ClobClient
-        self.c = ClobClient(host=CFG.CLOB_HOST, key=CFG.PRIVATE_KEY,
-                            chain_id=CFG.CHAIN_ID,
-                            signature_type=CFG.SIGNATURE_TYPE,
-                            funder=CFG.FUNDER,
-                            builder_config=BuilderConfig(
-                                builder_address=BUILDER_ADDRESS,
-                                builder_code=BUILDER_CODE))
-        creds = None
-        for nm in ("create_or_derive_api_key", "derive_api_key",
-                   "create_or_derive_api_creds", "create_api_key"):
-            fn = getattr(self.c, nm, None)
-            if callable(fn):
-                try:
-                    creds = fn()
-                    log(f"api creds через {nm}()")
-                    break
-                except Exception as e:
-                    log(f"  {nm}(): {e}")
+        kw = {"host": CFG.CLOB_HOST, "key": CFG.PRIVATE_KEY, "chain_id": CFG.CHAIN_ID,
+              "signature_type": CFG.SIGNATURE_TYPE, "funder": CFG.FUNDER or None}
+        kw["builder_config"] = BuilderConfig(builder_address=BUILDER_ADDRESS, builder_code=BUILDER_CODE)
+        self.c = ClobClient(**kw)
+        try:
+            creds = self.c.create_or_derive_api_key()
+        except Exception as e:
+            raise SystemExit(f"не удалось получить api creds: {e}")
         if creds is None:
             raise SystemExit("не удалось получить api creds")
         self.c.set_api_creds(creds)
@@ -1841,8 +1831,11 @@ class Broker:
                 if fn is None:
                     continue
                 try:
-                    if nm in ("cancel", "cancel_order"):
+                    if nm == "cancel":
                         fn(oid)
+                    elif nm == "cancel_order":      # SDK v2 ждёт OrderPayload, не строку
+                        from py_clob_client_v2 import OrderPayload
+                        fn(OrderPayload(orderID=oid))
                     elif nm == "cancel_orders":
                         fn([oid])
                     else:

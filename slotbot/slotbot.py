@@ -858,27 +858,16 @@ class Broker:
         self.c = None
         if not CFG.DRY_RUN:
             from py_clob_client_v2 import BuilderConfig, ClobClient
-            self.c = ClobClient(host=CFG.CLOB_HOST, key=CFG.PRIVATE_KEY,
-                                chain_id=CFG.CHAIN_ID, signature_type=CFG.SIGNATURE_TYPE,
-                                funder=CFG.FUNDER,
-                                builder_config=BuilderConfig(
-                                    builder_address=BUILDER_ADDRESS,
-                                    builder_code=BUILDER_CODE))
-            creds = None
-            for _name in ("create_or_derive_api_key", "derive_api_key",
-                          "create_or_derive_api_creds", "create_api_key"):
-                _fn = getattr(self.c, _name, None)
-                if callable(_fn):
-                    try:
-                        creds = _fn()
-                        log(f"api creds получены через {_name}()")
-                        break
-                    except Exception as e:
-                        log(f"  {_name}() не сработал: {e}")
+            kw = {"host": CFG.CLOB_HOST, "key": CFG.PRIVATE_KEY, "chain_id": CFG.CHAIN_ID,
+                  "signature_type": CFG.SIGNATURE_TYPE, "funder": CFG.FUNDER or None}
+            kw["builder_config"] = BuilderConfig(builder_address=BUILDER_ADDRESS, builder_code=BUILDER_CODE)
+            self.c = ClobClient(**kw)
+            try:
+                creds = self.c.create_or_derive_api_key()
+            except Exception as e:
+                raise SystemExit(f"не удалось получить api creds: {e}")
             if creds is None:
-                raise SystemExit(
-                    "не удалось получить api creds. Доступные методы клиента: "
-                    + ", ".join(m for m in dir(self.c) if "api" in m.lower() or "key" in m.lower()))
+                raise SystemExit("не удалось получить api creds")
             self.c.set_api_creds(creds)
             log(f"CLOB v2 подключён. funder={CFG.FUNDER} signature_type={CFG.SIGNATURE_TYPE}")
         self._dry_seq = 0
@@ -971,7 +960,10 @@ class Broker:
         if CFG.DRY_RUN or not order_id or order_id.startswith("dry-"):
             return
         try:
-            self.c.cancel(order_id)
+            r = self.c.cancel_orders([order_id])        # в SDK v2 метода cancel() нет
+            bad = r.get("not_canceled") if isinstance(r, dict) else None
+            if bad:
+                log(f"  отмена {order_id} отклонена: {bad}")
         except Exception as e:
             log(f"  отмена {order_id} не прошла: {e}")
 
