@@ -24,6 +24,8 @@ The goal is simple: anyone — researchers, traders, or **AI agents** — can cl
 
 Unlike its neighbours in this folder, parasite does not trade its own signal. It watches the Polymarket trade stream, checks the history of active wallets, copies the promising ones on paper at **our** order book price, and puts money only behind those that hold up. Traders move up and down the levels by themselves.
 
+**You can tune the funnel parameters and filters yourself** to improve results. The general idea is a stable sieve that, in dynamics, keeps selecting the best wallets for copying.
+
 #### How it works
 
 | Level | What has to be true | Money |
