@@ -91,6 +91,31 @@ Full run instructions, builder attribution and caveats: see [best-live-algos/par
 
 > Paper and replay are **not** live guarantees. Not financial advice.
 
+### [slowcopy](best-live-algos/slowcopy/) — copy a short list of slow traders, one bet per market, only before the event starts
+
+**Status: experimental. Replay shows positive results on selected traders; paper run is the real test. Run it on paper first.**
+
+Copies a fixed short list of traders. When one of them puts at least `MIN_TRADER_USD` into one side of a market for the first time, the bot buys the same side once (FAK), worst price = his price + `MAX_SLIPPAGE`, never above `MAX_PRICE`.
+
+Not copied: markets whose game has already started, a trader who holds both sides, a market the bot has already traded, later additions by the same trader.
+
+By default the bet is held to resolution. When the trader sells ≥ `SELL_SHARE` of his position the achievable price is recorded; set `COPY_SELLS=true` to sell for real.
+
+#### Replay (up to 150 days, five traders, before the start only)
+
+At the prices really paid 3 s after each entry, fees included:
+
+- Hold to the end: **+27% per bet** (90% interval +18% … +37%)
+- Following his sales: **+24%**
+
+The traders were picked on these data, so expect clearly less. That is what the paper run is for.
+
+Every live order carries the repository's builder code. `BUILDER_FEE=0.01` (1% of money spent) is counted in all results.
+
+Full details: [best-live-algos/slowcopy/README.md](best-live-algos/slowcopy/README.md).
+
+> Paper and replay are **not** live guarantees. Not financial advice.
+
 ---
 
 ## Best live algorithms
@@ -103,6 +128,7 @@ Curated signals with **path** notes and **paper** cuts where we have them. See *
 - **[streak-ladder](best-live-algos/streak-ladder/)** — **for risk-takers**: underdog **win-after-win** pockets on the time×price grid; after-win **arm** → ladder levels 2…L ($5/level); **cycle_net = pocket − initial**. Path paper: best pocket ~+$2–2.4k @ L≈7; aggressive stack / long tails can print **large $** on historical dumps — **recompute yourself**; variance is the product, not a calm drip.
   - **Real-orderbook paper:** 68 trades, WR 45.6%, volume 5 880 USDC → **Net +2 492 USDC · ROI +42.4%**. Star signal `5m_10_048` (20 trades, 70% WR, +2 986). **Edge works hard on live books.**
 - **[parasite](best-live-algos/parasite/)** — **experimental** conveyor that finds, paper-tests and copies traders. Replay 90 days, fees in: $1000 → $1171, drawdown 17%, but $926 without the best three traders. **Profit not proven**, paper only for now. See detailed description in [Recently added](#recently-added) above.
+- **[slowcopy](best-live-algos/slowcopy/)** — copies a short fixed list of slow traders, one bet per market, only before the event starts. Replay on selected traders: +27% per bet hold-to-end (90% interval +18..+37%). Paper is the real test. See [Recently added](#recently-added).
 
 ---
 
@@ -220,6 +246,7 @@ cd best-live-algos/path_z && python path_z.py
 cd best-live-algos/sniper && python sniper.py   # after uploading .py
 cd best-live-algos/streak-ladder   # ladder_lib + env.example; wire or drop full bot
 cd best-live-algos/parasite && python parasite.py parasite.env
+cd best-live-algos/slowcopy && python slowcopy.py slowcopy.env
 ```
 
 Datasets: **[datasets/README.md](datasets/README.md)**.
