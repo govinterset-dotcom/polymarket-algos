@@ -74,4 +74,14 @@ A profit is **not proven**: the 90% interval per bet includes zero. Paper only f
 
 ---
 
+## nobot — weather markets, private stations ahead of METAR (**experimental**)
+
+Private Netatmo stations near airports see temperature changes earlier than official METAR. Forecast next METAR as last METAR + median station delta; if it has crossed a degree boundary by the tier margin with enough fresh stations, buy NO on that degree.
+
+Tiers `CORE_TIERS=name:margin:min_stations`. Only `MONEY_TIER` can go live. Paper by default.
+
+Details: **[nobot/](nobot/)**.
+
+---
+
 > Path and paper are **not** live guarantees. Prefer the narrowest core that still reprints on a fresh path slice. Real-orderbook runs above already show streak-ladder prints hard against live Polymarket books.
