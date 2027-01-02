@@ -18,6 +18,20 @@ The goal is simple: anyone — researchers, traders, or **AI agents** — can cl
 
 ## Recently added
 
+### [nobot](best-live-algos/nobot/) — weather markets: private stations ahead of METAR, buy NO on crossed degree
+
+**Status: experimental. Run it on paper first. Live only on the tier named in MONEY_TIER.**
+
+Private Netatmo weather stations near airports detect temperature changes earlier than the official METAR reports that resolve Polymarket weather markets. The bot forecasts the next METAR as the last official report plus the median change reported by nearby stations since that report. When the forecast has crossed a degree boundary by at least a configured margin and enough fresh station readings exist, it buys NO on that degree.
+
+Tiers are configured as `CORE_TIERS=name:margin°:min_stations`. A new METAR invalidates the previous forecast. The condition is re-checked before every purchase.
+
+Every live order carries the repository's builder code. `BUILDER_FEE=0.01` (1% of money spent) is counted in all results.
+
+Full run instructions, builder attribution and caveats: see [best-live-algos/nobot/README.md](best-live-algos/nobot/README.md).
+
+> Paper results are **not** live guarantees. Not financial advice.
+
 ### [parasite](best-live-algos/parasite/) — conveyor that finds, tests and copies traders
 
 **Status: experimental. A profit is not proven yet. Run it on paper first.**
@@ -129,6 +143,7 @@ Curated signals with **path** notes and **paper** cuts where we have them. See *
   - **Real-orderbook paper:** 68 trades, WR 45.6%, volume 5 880 USDC → **Net +2 492 USDC · ROI +42.4%**. Star signal `5m_10_048` (20 trades, 70% WR, +2 986). **Edge works hard on live books.**
 - **[parasite](best-live-algos/parasite/)** — **experimental** conveyor that finds, paper-tests and copies traders. Replay 90 days, fees in: $1000 → $1171, drawdown 17%, but $926 without the best three traders. **Profit not proven**, paper only for now. See detailed description in [Recently added](#recently-added) above.
 - **[slowcopy](best-live-algos/slowcopy/)** — copies a short fixed list of slow traders, one bet per market, only before the event starts. Replay on selected traders: +27% per bet hold-to-end (90% interval +18..+37%). Paper is the real test. See [Recently added](#recently-added).
+- **[nobot](best-live-algos/nobot/)** — **experimental** weather markets bot. Private Netatmo stations near airports see the degree crossed before official METAR; buys NO. Paper by default, live only on chosen tier. See [Recently added](#recently-added).
 
 ---
 
@@ -247,6 +262,7 @@ cd best-live-algos/sniper && python sniper.py   # after uploading .py
 cd best-live-algos/streak-ladder   # ladder_lib + env.example; wire or drop full bot
 cd best-live-algos/parasite && python parasite.py parasite.env
 cd best-live-algos/slowcopy && python slowcopy.py slowcopy.env
+cd best-live-algos/nobot && python nobot.py
 ```
 
 Datasets: **[datasets/README.md](datasets/README.md)**.
